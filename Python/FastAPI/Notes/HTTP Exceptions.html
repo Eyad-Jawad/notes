@@ -1,0 +1,40 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>HTTP Exceptions</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>HTTP Exceptions</h1>
+                <p>You can raise HTTP exceptions in case of en error for the client to see using <code>FastAPI</code>'s <code>HTTPException</code>:</p>
+<pre><code class="language-Python">
+from fastapi import HTTPExcpetion, status
+
+@app.get(&quot;/route&quot;)
+def func():
+    if x == 0:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=&quot;Some error&quot;,
+        )
+
+    return 1
+
+</code></pre>
+<p>We also import <code>status</code> to avoid hard-coding error values, but to build an error handler that handles <code>HTTPExceptions</code> (which are different from <a href="https://eyad-jawad.github.io/notes/Python/FastAPI/Notes/Input%20Validation.html#Validation%20Exceptions">Input Validation Exceptions</a>), we need to go one level deeper, because this kind of exception is handled by <code>Starelette</code> which <code>FastAPI</code> is built on, referr <a href="https://eyad-jawad.github.io/notes/Python/FastAPI/Notes/Raise%20Errors%20With%20The%20Appropriate%20Interface.html#HTTP%20Exception">here</a></p>
+            </article>
+
+        </body>
+        </html>

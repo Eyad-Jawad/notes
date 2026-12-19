@@ -1,0 +1,61 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>For Loop</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>For Loop</h1>
+                <p>You can use a for loop in Zig to loop on an array:</p>
+<pre><code class="language-Zig">
+const string = [_]u8{ 'E', 'y', 'a', 'd' };
+
+for (string) |character| {
+    std.debug.print(&quot;{c}&quot;, .{ character });
+}
+
+</code></pre>
+<p><code>(s)</code> is the iterable, and <code>c</code> is the element of it.</p>
+<p>You can also capture the index and somehow the language will increment it accordingly:</p>
+<pre><code class="language-Zig">
+const string = [_]u8{ 'E', 'y', 'a', 'd' };
+
+for (string, 0..) |character, i| {
+    const new_character = character + i;
+    std.debug.print(&quot;{c}&quot;, .{ new_character });
+}
+
+</code></pre>
+<p>So to imitate a normal for loop you'd do:</p>
+<pre><code class="language-Zig">
+for (0..100) |i| {
+    // do work...
+}
+
+</code></pre>
+<p>You can also use loops as a value for variables by using <code>break x</code> as <code>return x</code>, but for loops, but as is, it won't work, you need a default value in case a loop doesn't exit from a <code>break</code> and ends normally, herein we can use the <code>else y</code> as a fallback from the <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/If%20Statement.html">If Statement</a>:</p>
+<pre><code class="language-Zig">
+const val: u8 = while (someValue &lt; 10) : (someValue += 1) {
+    if (someCondition) {
+        break 3;
+    }
+} else 2;
+
+</code></pre>
+<p>Likewise is a for loop.</p>
+            </article>
+
+        </body>
+        </html>

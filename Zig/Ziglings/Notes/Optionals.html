@@ -1,0 +1,64 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Optionals</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Optionals</h1>
+                <p>An optional value in Zig means maybe it will hold a value in its lifetime, or <code>null</code>, using the syntax <code>?</code>:</p>
+<pre><code class="language-Zig">
+var pointer: ?*u8 = null;
+
+// later...
+
+pointer = &amp;someValue;
+
+</code></pre>
+<p>An optional not holding a value is <code>null</code>.</p>
+<p>You can use the keyword <code>orelse</code> to set a value in case a variable is <code>null</code>:</p>
+<pre><code class="language-Zig">
+var something: u8 = canReturnNull() orelse 3;
+
+</code></pre>
+<p>Just like <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Catch%20Errors.html">Catch Errors</a> in <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Error%20Unions.html">Error Unions</a>.
+We also have this shorthand <code>variable.?</code>, which means <code>orelse unreachable</code>:</p>
+<pre><code class="language-Zig">
+var something = canReturnNull();
+
+// This:
+var otherThing = something.?;
+// Is the same as:
+var otherThing = something orelse unreachable;
+
+</code></pre>
+<p>you can also use <code>orelse</code> to run some code, just like <code>catch</code>.</p>
+<p>If you want to use <code>.?</code> with a struct perhaps, you'd need to chain them:</p>
+<pre><code class="language-Zig">
+struct1.?.x = struct2.?;
+
+</code></pre>
+<p>then you can end up with such a function:</p>
+<pre><code class="language-Zig">
+fn linkElephants(e1: ?*Elephant, e2: ?*Elephant) void {
+    e1.?.tail = e2.?; 
+}
+
+</code></pre>
+<p>This takes a <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Pointers.html">pointer</a> to an optional <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Structs.html">struct</a>, the <code>.?</code> means that assert both are not null and unwraps the null or optional part into a pure <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Structs.html">struct</a> <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Pointers.html">pointer</a>, and since it's a <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Structs.html">struct</a> <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Pointers.html">pointer</a> we don't need to do <code>.*</code> and immediately call their attributes.</p>
+            </article>
+
+        </body>
+        </html>

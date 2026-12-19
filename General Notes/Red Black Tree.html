@@ -1,0 +1,133 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Red Black Tree</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Red Black Tree</h1>
+                <p>It is a binary tree of sorts, so it must follow the binary tree rules where everything on the right side is always bigger than the node, and everything on the left side is always smaller.</p>
+<p>A red black tree consists of red and black nodes, the leaf nodes, the which are called nils, are black by default:</p>
+<p><img alt="Pasted image 20261127185025.png" src="https://eyad-jawad.github.io/notes/." /></p>
+<h2 id="properties">Properties</h2>
+<ol>
+<li>Each node is either Red or Balck</li>
+<li>The root is always Black</li>
+<li>Every leaf (nil) is Black</li>
+<li>If a node is Red, both children must be Black</li>
+<li>Every path from a node to its descendant nil nodes must have the same numbder of black nodes.</li>
+</ol>
+<h2 id="left-rotation">Left Rotation:</h2>
+<p><img alt="Pasted image 20261127185757.png" src="https://eyad-jawad.github.io/notes/." /></p>
+<h2 id="right-rotation">Right Rotation:</h2>
+<p><img alt="Pasted image 20261127185900.png" src="https://eyad-jawad.github.io/notes/." /></p>
+<h1 id="insertion">Insertion</h1>
+<h2 id="case-empty-tree">Case: Empty tree</h2>
+<p>Insert as black</p>
+<h2 id="case-black-parent">Case: Black parent</h2>
+<p>insert as Red</p>
+<h2 id="case-parent-is-red-needing-adjustment">Case: Parent is Red, needing adjustment</h2>
+<h3 id="if-the-parent-of-the-inserted-node-is-the-left-child-of-the-grandparent">If the parent of the inserted node is the left child of the grandparent</h3>
+<h4 id="if-the-uncle-the-sibling-of-the-parent-is-red">If the uncle (the sibling of the parent) is Red:</h4>
+<ul>
+<li>Recolor both the parent and the uncle to Black</li>
+<li>Recolor the grandparent to Red</li>
+<li>Move upward to the grandparent and continue</li>
+</ul>
+<h4 id="if-the-uncle-is-black">If the uncle is Black:</h4>
+<h5 id="if-the-inserted-node-is-the-right-child-of-the-parent">If the inserted node is the right child of the parent:</h5>
+<ul>
+<li>Perform a left rotation to correct the tree shape</li>
+<li>Recolor the parent to Black and the grandparent to Red</li>
+<li>Perform a right rotation on the grandparent to restore balance</li>
+</ul>
+<h5 id="if-the-inserted-node-is-the-left-child-of-the-parent">If the inserted node is the left child of the parent:</h5>
+<ul>
+<li>Recolor the parent to Black </li>
+<li>Recolor the grandparent to Red</li>
+<li>Perform a right rotation on the grandparent</li>
+</ul>
+<h3 id="if-the-parent-of-the-inserted-node-is-the-right-child-of-the-grandparent">If the parent of the inserted node is the right child of the grandparent</h3>
+<h4 id="if-the-uncle-is-red">If the uncle is Red:</h4>
+<ul>
+<li>Recolor both the parent and the uncle to Black</li>
+<li>Recolor the grandparent to Red</li>
+<li>Move upward to the grandparent and continue</li>
+</ul>
+<h4 id="if-the-uncle-is-blackwhat-about-the-the-error-label-and">If the uncle is Black:what about the the error label? and</h4>
+<h5 id="if-the-inserted-node-is-the-left-child-of-the-parent_1">If the inserted node is the left child of the parent</h5>
+<ul>
+<li>Perform a right rotation to correct the tree shape</li>
+<li>Recolor the parent to Black and the grandparent to red</li>
+<li>Perform a left rotation on the grandparent to restore balance</li>
+</ul>
+<h2 id="finally-ensure-that-the-root-is-always-black">Finally: Ensure that the root is always Black</h2>
+<h1 id="deletion">Deletion</h1>
+<h2 id="if-the-node-replacing-the-deleted-node-is-black">If the node replacing the deleted node is Black</h2>
+<h3 id="if-the-replacing-node-is-the-left-child-of-its-parent">If the replacing node is the left child of its parent</h3>
+<h4 id="if-the-sibling-is-red">If the sibling is Red</h4>
+<ul>
+<li>Recolor the sibling to Black</li>
+<li>Recolor the parent to Red</li>
+<li>Perform a left rotation</li>
+</ul>
+<h4 id="if-the-sibling-and-its-children-are-black">If the sibling and its children are Black</h4>
+<ul>
+<li>Recolor the sibling to Red</li>
+<li>Move up the tree</li>
+</ul>
+<h4 id="if-the-sibling-and-its-right-child-are-black-and-the-left-child-is-red">If the sibling and its right child are Black, and the left child is Red</h4>
+<ul>
+<li>Recolor the sibling to Red</li>
+<li>Recolor the left child to Black</li>
+<li>Perform a right rotation</li>
+</ul>
+<h4 id="if-the-sibling-and-its-left-child-are-black-and-the-right-child-is-red">If the sibling and its left child are Black, and the right child is Red</h4>
+<ul>
+<li>Recolor the sibling to the color of the parent</li>
+<li>Recolor the parent to Black</li>
+<li>Recolor the right child to Black</li>
+<li>Perform a left rotation</li>
+</ul>
+<h3 id="if-the-replacing-node-is-the-right-child-of-its-parent">If the replacing node is the right child of its parent</h3>
+<h4 id="if-the-sibling-is-red_1">If the sibling is Red</h4>
+<ul>
+<li>Recolor the sibling to Black</li>
+<li>Recolor the parent to Red</li>
+<li>Perform a right rotation</li>
+</ul>
+<h4 id="if-the-sibling-and-its-children-are-black_1">If the sibling and its children are Black</h4>
+<ul>
+<li>Recolor the sibling to Red</li>
+<li>Move up the tree</li>
+</ul>
+<h4 id="if-the-sibling-and-the-right-child-are-black-and-the-left-child-is-red">If the sibling and the right child are Black, and the left child is Red</h4>
+<ul>
+<li>Recolor the sibling to the color of the parent</li>
+<li>Recolor the parent to Black</li>
+<li>Recolor the left child to Black</li>
+<li>Perform a right rotation</li>
+</ul>
+<h4 id="if-the-sibling-and-the-left-child-are-black-and-the-right-child-is-red">If the sibling and the left child are Black, and the right child is Red</h4>
+<ul>
+<li>Recolor the sibling to Red</li>
+<li>Recolor the right child to Black</li>
+<li>Perform a left rotation</li>
+</ul>
+<h2 id="ensure-that-the-replacing-node-is-always-set-to-black">Ensure that the replacing node is always set to Black</h2>
+            </article>
+
+        </body>
+        </html>

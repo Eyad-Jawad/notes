@@ -1,0 +1,162 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Strings And Printing Output</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Strings And Printing Output</h1>
+                <p>There are two ways to print output in Zig, one is to print to the stderr:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;);
+
+pub fn main() void {
+    std.debug.print(&quot;Noice\n&quot;, .{});
+}
+
+</code></pre>
+<p>But this is unconventional, the more standard way is to write to stdout:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;);
+
+pub fn main(init: std.process.Init) !void {
+    // Instance for input/output operations.
+    const io = init.io;
+
+    // We get a Writer for Standard Out...
+    var stdout_writer = std.Io.File.stdout().writer(io, &amp;.{});
+
+    // ...and extract its interface so we can print() to it.
+    const stdout = &amp;stdout_writer.interface;
+
+    // Unlike std.debug.print(), the Standard Out writer can fail
+    // with an error. We don't care _what_ the error is, we want
+    // to be able to pass it up as a return value of main(); !void is used.
+    // as well as try...
+    try stdout.print(&quot;Hello world!\n&quot;, .{});
+}
+
+</code></pre>
+<p>There are format specifiers as well, take this for example:</p>
+<pre><code class="language-Zig">
+// check out this cool format string:
+//
+// {x:0&gt;6}
+//  ^
+//  x type ('x' is lower-case hexadecimal)
+//   : separator (needed for format syntax)
+//    0 padding character (default is ' ')
+//     &gt; alignment ('&gt;' aligns right)
+//      6 width (use padding to force width)
+
+const red = 0xff0000;
+
+std.debug.print(&quot;{x:0&gt;6}&quot;, .{ red });
+
+</code></pre>
+<p>You can make a string by doing this as well:</p>
+<pre><code class="language-Zig">
+var line: *const [4]u8 = undefined;
+line = &quot;Eyad&quot;;
+
+std.debug.print(&quot;{s}&quot;, .{ line });
+
+</code></pre>
+<p>And if, for some reason, this array is an <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Error%20Unions.html">error union</a> as well, there's a different way to print it:</p>
+<pre><code class="language-Zig">
+var line: Err!*const [4]u8 = undefined;
+line = &quot;Eyad&quot;;
+
+std.debug.print(&quot;{!s}&quot;, .{ line }); // Notice it's {!s}
+
+</code></pre>
+<p>You also can <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Arrays.html#Slices">slice</a> a string, but know that a string is an array of <code>const u8</code>, so don't forget the const:</p>
+<pre><code class="language-Zig">
+const line = &quot;Eyad&quot;;
+const slice: []cosnt u8 = line[0..2];
+
+</code></pre>
+<p>If you want to format a <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Numerical%20Types.html#Floating%20Types">float</a> you can use <code>{d:.3}</code> or even the scientific notation <code>{e:.3}</code>.</p>
+<p>There isn't an official documentation for formatting strings in <code>Zig</code>, but you can see the comments in <code>https://ziglang.org/documentation/master/std/#std.Io.Writer.print</code>:</p>
+<pre><code class="language-Zig">
+pub fn print(w: *Writer, comptime fmt: []const u8, args: anytype) Error!void
+
+Renders `fmt` string with `args`, calling `w` with slices of bytes.
+
+The format string must be comptime-known and may contain placeholders following this format:
+{[argument][specifier]:[fill][alignment][width].[precision]}
+
+Above, each word including its surrounding [ and ] is a parameter to be replaced with:
+
+- **argument** is either the numeric index or the field name of the argument that should be inserted.
+    - When using a field name, the field name (an identifier) must be enclosed in square brackets, e.g. `{[score]...}` as opposed to the numeric index form which can be written e.g. `{2...}`.
+- **specifier** is a type-dependent formatting option that determines how a type should formatted (see below).
+- **fill** is a single byte which is used to pad formatted numbers.
+- **alignment** is one of the three bytes '&lt;', '^', or '&gt;' to make numbers left, center, or right-aligned, respectively.
+    - Not all specifiers support alignment.
+    - Alignment is not Unicode-aware; appropriate only when used with raw bytes or ASCII.
+- **width** is the total size of the field in bytes, only applicable to number formatting.
+- **precision** specifies how many decimals a formatted number should have.
+
+Most of the parameters are optional and may be omitted. The separators (':' and '.') may be omitted when all parameters afterwards are omitted.
+
+The **fill** parameter is an exception. If a non-zero **fill** character is required at the same time as **width** is specified, **alignment** is required, otherwise the digit following ':' is interpreted as **width**.
+
+**specifier** supports:
+
+- &quot;x&quot; and &quot;X&quot;: numeric value in hexadecimal notation, or string in hexadecimal bytes
+- &quot;s&quot;:
+    - for pointer-to-many and C pointers of u8, print as a C-string using zero-termination
+    - for slices of u8, print the entire slice as a string without zero-termination
+- &quot;t&quot;:
+    - for enums and tagged unions: prints the tag name
+    - for error sets: prints the error name
+- &quot;b64&quot;: string as standard base64
+- &quot;e&quot;: floating point value in scientific notation
+- &quot;d&quot;: numeric value in decimal notation
+- &quot;b&quot;: integer value in binary notation
+- &quot;o&quot;: integer value in octal notation
+- &quot;c&quot;: integer as an ASCII character. Integer type must have 8 bits at max.
+- &quot;u&quot;: integer as an UTF-8 sequence. Integer type must have 21 bits at max.
+- &quot;B&quot;: bytes in SI units (decimal)
+- &quot;Bi&quot;: bytes in IEC units (binary)
+- &quot;?&quot;: optional value as either the unwrapped value, or `null`; may be followed by a format specifier for the underlying value.
+- &quot;!&quot;: error union value as either the unwrapped value, or the formatted error value; may be followed by a format specifier for the underlying value.
+- &quot;*&quot;: the address of the value instead of the value itself.
+- &quot;any&quot;: a value of any type using its default format.
+- &quot;f&quot;: delegates to the `format` method of the type, passing `*Writer` and expecting `Error!void` returned.
+- &quot;q&quot;: prints as a double-quote escaped string. Inside the double-quoted string, everything is passed through unmodified, except for the following transformations:
+    - escaped: '\n', '\r', '\t', '\', '&quot;'
+    - hex-encoded: ASCII control characters, invalid UTF-8 sequences, non-ASCII line endings (U+0085, U+2028, U+2029), byte order marks (U+FEFF).
+- &quot;qf&quot;: delegates to the `format` method of the type, while double-quote escaping.
+
+Literal curly braces can be escaped in the format string via doubling, e.g. &quot;{{&quot; or &quot;}}&quot;.
+
+</code></pre>
+<p>Examples:</p>
+<pre><code class="language-Zig">
+print(&quot;Catch-0x{x:0&gt;4}.&quot;, .{twenty_two});
+print(&quot;{s:*^20}\n&quot;, .{&quot;Hello!&quot;});
+
+</code></pre>
+<pre><code class="language-Bash">
+Catch-0x0016.
+*******Hello!*******
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

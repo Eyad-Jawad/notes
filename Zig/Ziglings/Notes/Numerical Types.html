@@ -1,0 +1,70 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Numerical Types</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Numerical Types</h1>
+                <h2 id="integer-types">Integer Types</h2>
+<p>There are many integer types in Zig, they are:</p>
+<pre><code class="language-Zig">
+const a: i8 = -127;
+const b: u8 = 255;
+const c: i16 = -1000;
+.
+.
+.
+const d: u64 = 11;
+
+</code></pre>
+<p>And notice how types are declared.</p>
+<p>And also:</p>
+<pre><code class="language-Zig">
+const a1: u8 = 65;          // decimal
+const a2: u8 = 0x41;        // hexadecimal
+const a3: u8 = 0o101;       // octal
+const a4: u8 = 0b1000001;   // binary
+const a5: u8 = 'A';         // ASCII code point literal
+const a6: u16 = '\u{0041}'; // Unicode code points can take up to 21 bits
+
+// can also place underscores in numbers to aid readability:
+const t1: u32 = 14_689_520 // Ford Model T sales 1909-1927
+const t2: u32 = 0xE0_24_F0 // same, in hex pairs
+
+</code></pre>
+<h2 id="floating-types">Floating Types</h2>
+<p>We also have <code>floats</code>, Zig supports <code>IEEE-754</code> for <code>float</code> sizes of <code>f16</code>, <code>f32</code>, <code>f64</code>, <code>f80</code>, and <code>f128</code>. You can use the integer or scientific notation with:</p>
+<pre><code class="language-Zig">
+const a1: f32 = 1200;       //    1,200
+const a2: f32 = 1.2e+3;     //    1,200
+const b1: f32 = -500_000.0; // -500,000
+const b2: f32 = -5.0e+5;    // -500,000
+
+// Hex floats can't use the letter 'e' because that's a hex
+// digit, so we use a 'p' instead:
+const hex: f16 = 0x2A.F7p+3;
+
+</code></pre>
+<p>Also, be careful when assiging floating values to floats, they may be rounded, but worse they could be rounded to <code>-inf</code> of <code>inf</code>. But in the case of integer values, if they are too big an error will be raised.</p>
+<h2 id="functions">Functions</h2>
+<p>We have a built-in that is <code>@addWithOverflow</code>, it takes two numericals of anytype, and returns a <code>tuple</code>, the first is of the input's type, the second is a <code>bool</code> or <code>u1</code> that is indicating if an overflow happened or not.
+<code>@addWithOverflow(a: anytype, b: anytype) struct { @TypeOf(a, b), u1 }</code></p>
+<p>There's also <code>@bitReverse</code> which does what the name says it does.
+<code>@bitReverse(integer: anytype) T</code></p>
+            </article>
+
+        </body>
+        </html>

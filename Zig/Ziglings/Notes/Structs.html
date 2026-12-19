@@ -1,0 +1,132 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Structs</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Structs</h1>
+                <p>You can define structs this way:</p>
+<pre><code class="language-Zig">
+const User = struct{
+    age: u8,
+    something: i16,
+};
+
+
+const idkWhat = User{
+    .age = 18,
+    .something = -2,
+};
+
+</code></pre>
+<p>You can also provide default values:</p>
+<pre><code class="language-Zig">
+const User = struct{
+    age: u8 = 18,
+    something: i16,
+};
+
+</code></pre>
+<p>You can also have methods in <code>structs</code>:</p>
+<pre><code class="language-Zig">
+const Bar = struct{
+    pub fn a(self: Bar) void {}
+    pub fn b(this: *Bar, other: u8) void {}
+    pub fn c(bar: *const Bar) void {}
+};
+
+</code></pre>
+<p>The first argument is an instance of the <code>struct</code> itself, it's shape changes for rather clear reasons. The naming of it is just a convention, it doesn't really change anything. This is how they are called:</p>
+<pre><code class="language-Zig">
+var bar = Bar{};
+bar.a() // is equivalent to Bar.a(bar)
+bar.b(3) // is equivalent to Bar.b(&amp;bar, 3)
+bar.c() // is equivalent to Bar.c(&amp;bar)
+
+</code></pre>
+<p>Know that you can only change the <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Pointers.html">pointer</a> ones, for clear referencing reasons.</p>
+<p>The <code>pub</code> keyword makes it public to all files, if you remove it the method will be public on the file/module level, and private outside of it, aka uncallable.</p>
+<p>By the way, a <code>const</code> variable struct is immutable, while in a <code>var</code> one, you can change the attributes' values:</p>
+<pre><code class="language-Zig">
+const a = Bar{ .x=1 };
+var b = Bar{};
+
+a.x = 2; // error
+b.x = 2; // ok
+
+</code></pre>
+<p>You can have anonymous structs by saying <code>struct {};</code>, you can also return one from a function, and then it'll have a name:</p>
+<pre><code class="language-Zig">
+fn Bar() type {
+    return struct {};
+}
+
+const MyBar = Bar();  // store the struct type
+const bar = Bar() {}; // create instance of the struct
+
+</code></pre>
+<p>You can also leave them completely anonymous using struct literalls:</p>
+<pre><code class="language-Zig">
+fn bar(foo: anytype) void {
+    print(&quot;a:{} b:{}\n&quot;, .{foo.a, foo.b});
+}
+
+bar(.{
+    .a = true,
+    .b = false,
+});
+
+</code></pre>
+<p>You could even leave them nameless and get a #tuple, Zig will count them for you:</p>
+<pre><code class="language-Zig">
+.{
+    false,
+    @as(u32, 15),
+    @as(f64, 67.12)
+}
+
+const foo = .{ true, false };
+
+print(&quot;{} {}\n&quot;, .{foo.@&quot;0&quot;, foo.@&quot;1&quot;});
+
+</code></pre>
+<p>As you can see, print takes a <code>tuple</code> as well, so you can do:</p>
+<pre><code class="language-Zig">
+print(&quot;{} {}\n&quot;, foo);
+
+</code></pre>
+<p>You can do this by the way to get field names/types:</p>
+<pre><code class="language-Zig">
+@typeInfo(@TypeOf(tuple)).@&quot;struct&quot;.field_names;
+@typeInfo(@TypeOf(tuple)).@&quot;struct&quot;.field_types;
+
+</code></pre>
+<p>You can combine it with this <code>@field(lhs: anytype, comptime field_name: []const u8)</code> and do this: <code>@field(foo, "x"); // returns the value at foo.x</code></p>
+<pre><code class="language-Zig">
+Anonymous struct literal syntax can also be used to compose an
+&quot;anonymous list&quot; with an array type destination:
+    const foo: [3]u32 = .{10, 20, 30};
+
+Otherwise it's a &quot;tuple&quot;:
+    const bar = .{10, 20, 30};
+
+The only difference is the destination type.
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

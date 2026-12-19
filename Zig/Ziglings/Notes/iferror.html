@@ -1,0 +1,53 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>iferror</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>iferror</h1>
+                <p>If error is a way to handle errors, where you check if something is an error:</p>
+<pre><code class="language-Zig">
+const MyErrors = error{
+    ErrOne,
+    ErrTwo,
+};
+
+const n: MyErrors!u8 = canFail(3);
+
+if (n) |value| {
+    std.debug.print(&quot;{}\n&quot;, .{ value });
+} else |err| {
+    // do work...
+}
+
+</code></pre>
+<p>You can go a step futher and use a <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/switch.html">switch</a> with it:</p>
+<pre><code class="language-Zig">
+.
+.
+.
+
+else |err| switch (err) {
+    MyErrors.ErrOne =&gt; someFunc(),
+    MyError.ErrTwo =&gt; anotherFunc(),
+}
+
+</code></pre>
+<p>We could add <code>else =&gt; { unreachable; },</code>  to indicate that there are only two states, but the compiler knows that it is <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/unreachable.html">unreachable</a> so it'll raise an error.</p>
+            </article>
+
+        </body>
+        </html>

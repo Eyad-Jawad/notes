@@ -1,0 +1,45 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Memory Allocation</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Memory Allocation</h1>
+                <p>This is how a typical memory allocation would look like in <code>Zig</code>:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;);
+
+// memory allocation can fail, so the return type is !void
+pub fn main() !void {
+    var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
+    defer arena.deinit();
+
+    const allocator = arena.allocator();
+
+    const ptr = try allocator.create(i32);
+
+    std.debug.print(&quot;ptr={*}\n&quot;, .{ptr});
+
+    const slice_ptr = try allocator.alloc(f64, 5);
+    std.debug.print(&quot;slice_ptr={*}\n&quot;, .{slice_ptr});
+}
+
+</code></pre>
+<p>The <code>Zig</code> documentation recommends using an arena allocator for simple program.</p>
+            </article>
+
+        </body>
+        </html>

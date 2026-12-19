@@ -1,0 +1,56 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>defer</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>defer</h1>
+                <p>The keyword defer in Zig is used to run a function at the end of the scope/block, you call a function somewhere and it'll run at the end of the block:</p>
+<pre><code class="language-Zig">
+{
+    defer func():
+
+    // some code...
+
+    // func() will be ran exactly here
+}
+
+</code></pre>
+<p>This feature is used to manager resources like files and sorts, and it is useful because if an error happens and a block exits early, the resource cleanup will be ran anyway. Although you literally use it on anything, even print or math code.</p>
+<p>When there are multiple defers in one block, they are executed in reverse order:</p>
+<pre><code class="language-Zig">
+var x: u8 = 10;
+
+{
+    defer x = x + 10;
+    defer x = x / 10;
+}
+
+std.debug.print(&quot;x: {}&quot;, .{ x }); // x: 11
+
+</code></pre>
+<p>If the cleanup you want to run is only in case the block fails and exits early, there's a more suited word for that; errdefer:</p>
+<pre><code class="language-Zig">
+{
+    errderfer std.debug.print(&quot;Failed\n&quot;, .{});
+
+    try canFail();
+}
+</code></pre>
+            </article>
+
+        </body>
+        </html>

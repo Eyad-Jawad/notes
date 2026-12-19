@@ -1,0 +1,99 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Pointers</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Pointers</h1>
+                <pre><code class="language-Zig">
+//     FREE ZIG POINTER CHEATSHEET! (Using u8 as the example type.)
+//   +---------------+----------------------------------------------+
+//   |  u8           |  one u8                                      |
+//   |  *u8          |  pointer to one u8                           |
+//   |  [2]u8        |  two u8s                                     |
+//   |  [*]u8        |  pointer to unknown number of u8s            |
+//   |  [*]const u8  |  pointer to unknown number of immutable u8s  |
+//   |  *[2]u8       |  pointer to an array of 2 u8s                |
+//   |  *const [2]u8 |  pointer to an immutable array of 2 u8s      |
+//   |  []u8         |  slice of u8s                                |
+//   |  []const u8   |  slice of immutable u8s                      |
+//   +---------------+----------------------------------------------+
+
+</code></pre>
+<p>This is how pointer syntax works straight quoted:</p>
+<pre><code class="language-Zig">
+var foo: u8 = 5; // foo is 5
+var bar: *u8 = &amp;foo; // bar is a pointer
+
+</code></pre>
+<p>A cheatsheet given the above declarations:
+<code>u8</code> the type of a <code>u8</code> value
+<code>foo</code> the value <code>5</code>
+<code>*u8</code> the type of a pointer to a <code>u8</code> value
+<code>&amp;foo</code> a reference to foo
+<code>bar</code> a pointer to the value at <code>foo</code>
+ <code>bar.*</code> the value 5 (the dereferenced value "at" <code>bar</code>)</p>
+<p>This is the way to point to a <code>const</code> pointer</p>
+<pre><code class="language-Zig">
+// Ok
+const foo: u8 = 5;
+const bar: *const u8 = &amp;foo;
+
+</code></pre>
+<p>a <code>const</code> pointer means it points to one thing during it's lifetime, a <code>var</code> poiner means it can change what it points to during it's lifetime, and depending on what the pointer is pointing to, you can change the pointed to value as well, you cal also do this:</p>
+<pre><code class="language-Zig">
+var foo: u8 = 5;
+const bar: *const u8 = &amp;foo;
+
+</code></pre>
+<p>This way, you can't change <code>foo</code> from <code>bar</code>.</p>
+<p>If you want to declare a pointer and postponing the assignment you can do:</p>
+<pre><code class="language-Zig">
+var p: u8 = undefined;
+
+</code></pre>
+<p>You can then pass things by reference using <code>&amp;</code> to function so they can change them if you wish to:</p>
+<pre><code class="language-Zig">
+var foo: u8 = 5;
+func(&amp;foo);
+
+// foo = 1
+
+fn func(x: *u8) {
+    x.* = 1;
+}
+
+</code></pre>
+<p>You can reference to structs as well, but you needn't use <code>struct.*.attribute</code>, you can do: <code>struct.attribute</code>:</p>
+<pre><code class="language-Zig">
+var someStruct = { .x=1 };
+var ps: *Struct = &amp;someStruct
+
+ps.x = 1;
+
+</code></pre>
+<p>You can also make a pointer out of <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Arrays.html#Slices">slices</a>, or make a slice out of it:</p>
+<pre><code class="language-Zig">
+const arr: [4]u8 = [4]u8{ 1, 2, 3, 4 };
+const arrPtr: [*]u8 = &amp;arr;
+const sliceFromPtr = arrPte[0..4];
+
+</code></pre>
+<p>Know that <code>arrPtr</code> doesn't have a known length and you must manage it yourself.</p>
+            </article>
+
+        </body>
+        </html>

@@ -1,0 +1,83 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Pydantic Models</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Pydantic Models</h1>
+                <p>A <code>Pydantic</code> model is built-in <code>FastAPI</code>, and has a lot of validation options this is how it basically looks:</p>
+<pre><code class="language-Python">
+from pydantic import BaseModel
+
+
+class Item(BaseModel):
+    name: str
+    price: int
+
+</code></pre>
+<p>You can also enforce length constraints:</p>
+<pre><code class="language-Python">
+from pydantic import BaseModel, Field
+
+
+class Item(BaseModel):
+    name: str = Field(min_length=2, max_length=30)
+    price: int
+
+</code></pre>
+<p>As of now, this is a dictionary, which can be accessed using brackets, if you want to access it's attributes as an object you can do:</p>
+<pre><code class="language-Python">
+from pydantic import ConfigDict
+
+class Item(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+</code></pre>
+<p>Now you can validate <a href="https://eyad-jawad.github.io/notes/Python/SQLAlchemy/SQLAlchemy%20Table.html">SQLAlchemy</a>'s models as well using pydantic and running:</p>
+<pre><code class="language-Python">
+response = Item.model_validate(item)
+
+</code></pre>
+<p>To use a <code>Pydantic</code> model for validation in <code>FastAPI</code> you can do:</p>
+<pre><code class="language-Python">
+@app.post(&quot;/path&quot;)
+def func(item: Item):
+    return 1
+
+</code></pre>
+<p>Now, if a request is sent with, say, a name being an <code>int</code> instead of a <code>str</code>, an exception will be raised, or if the <code>name</code> is shorter than <code>2</code> characters, or if an attribute is missing, and etc.</p>
+<p>You can also enforce the models to the responses:</p>
+<pre><code class="language-Python">
+@app.get(&quot;path/{post_id}&quot;, response_model=Item)
+def func(post_id: int):
+    return {
+        &quot;name&quot;: &quot;something&quot;,
+        &quot;price&quot;: 33
+    }
+
+</code></pre>
+<p>You also can validate nested models:</p>
+<pre><code class="language-Python">
+class Something(BaseModel):
+    user: User
+
+</code></pre>
+<p>And this user can use the <code>ConfigDict</code> above to inherit from <a href="https://eyad-jawad.github.io/notes/Python/SQLAlchemy/SQLAlchemy%20Table.html">SQLAlchemy Models</a> as well, and do some complex nested things.</p>
+<p>And with that, you can return an <code>SQLAlchemy</code> orm object, and the <code>Pydantic</code> <code>response_model=</code> will handle the transformation to <code>JSON</code>.</p>
+            </article>
+
+        </body>
+        </html>

@@ -1,0 +1,189 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>async</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>async</h1>
+                <p>Zig 0.16 replaced them with a unified I/O interface: std.Io.
+This interface uses a VTable pattern - a struct of function pointers -
+to abstract over different concurrency backends:</p>
+<ul>
+<li>Threaded  - thread-pool based I/O</li>
+<li>Evented   - chooses the best event-loop backend for your OS:</li>
+<li>Uring    on Linux (io_uring)</li>
+<li>Kqueue   on BSD/macOS</li>
+<li>Dispatch on macOS (Grand Central Dispatch)</li>
+</ul>
+<p>This is how to use it in main:</p>
+<pre><code class="language-Zig">
+pub fn main(init: std.process.Init) !void {
+    const io = init.io;
+    // ... use io ...
+}
+
+</code></pre>
+<p>This is how to do it:</p>
+<pre><code class="language-Zig">
+var future = io.async(someFunction, .{ arg1, arg2 });
+const result = future.await(io);
+
+ IMPORTANT: Every Future MUST be either .await()ed or .cancel()ed. Failing to do so leaks resources! A safe pattern is:
+
+     var future = io.async(myFn, .{});
+     defer _ = future.cancel(io);  // safety net
+     // ... later, if we want the result:
+     const result = future.await(io);
+     // (await after cancel is fine - it just returns the result)
+
+</code></pre>
+<p>Both <code>.await()</code> and <code>.cancel()</code> block until the task finishes and return the result. The difference is that <code>.cancel()</code> also requests the task to stop at its next cancellation point. Calling either one more than once is safe - subsequent calls just return a copy of the result.</p>
+<p>There's also <code>group</code>, which calls a group of async functions that have a return type of <code>error{Canceled}!void</code>:</p>
+<pre><code class="language-Zig">
+//A Group is an unordered set of tasks that can
+// only be awaited or canceled as a whole:
+
+var group: std.Io.Group = .init;
+group.async(io, myTask, .{arg1});
+group.async(io, myTask, .{arg2});
+try group.await(io);  // blocks until ALL tasks finish
+
+</code></pre>
+<p><code>group.cancel()</code> requests cancellation on ALL members, then blocks until they all finish.</p>
+<pre><code class="language-Zig">
+ A &quot;cancellation point&quot; is any Io function that can return
+ error.Canceled - most commonly io.sleep():
+
+ fn myTask(io: std.Io) u32 {
+     io.sleep(...) catch |err| switch (err) {
+         error.Canceled =&gt; return 0,  // error handle
+     };
+     return 42;
+ }
+
+</code></pre>
+<p><code>io.async(func, args)</code> starts the task immediately, <code>future.await(io)</code> blocks to get the result, or just gets the result if the task was executed, <code>future.cancel(io)</code> does the same as <code>await</code>, but it cancels at the next cancelation point instead of going through with the function, or just returns the result if it's already finished (check out exercise 89).</p>
+<p>You could also introduce a race case where you'd act on the first things to return a value:</p>
+<pre><code class="language-Zig">
+ const Race = std.Io.Select(union(enum) {
+     fast: u32,
+     slow: u32,
+ });
+
+ var buffer: [2]Race.Union = undefined;
+ var sel = Race.init(io, &amp;buffer);
+
+ sel.async(.fast, fastFn, .{io});
+ sel.async(.slow, slowFn, .{io});
+
+ const winner = try sel.await();  // returns first completed
+ switch (winner) {
+     .fast =&gt; |val| ...,
+     .slow =&gt; |val| ...,
+ }
+ sel.cancelDiscard();  // cancel remaining, discard results
+
+</code></pre>
+<p>You could cancel each one individually afterwards, or just cancel them all if you don't need the result.</p>
+<p>You can lock data inside tasks to prevent race conditions:</p>
+<pre><code class="language-Zig">
+ var mutex: std.Io.Mutex = .init;
+
+ // In a task:
+ try mutex.lock(io);       // blocks until lock is acquired
+ defer mutex.unlock(io);
+ // ... critical section: safe to modify shared data ...
+
+</code></pre>
+<p><code>mutex.lock()</code> is a cancellation point, it can return an error, there's <code>tryLock()</code> which returns immediately</p>
+<pre><code class="language-Zig">
+ Tasks often need to communicate! Io provides Queue for this -
+ a bounded, thread-safe channel for passing data between tasks:
+
+     var backing: [16]u32 = undefined;
+     var queue: std.Io.Queue(u32) = .init(&amp;backing);
+
+     // Producer task:
+     try queue.putOne(io, value);    // blocks if queue is full
+
+     // Consumer task:
+     const val = try queue.getOne(io);  // blocks if queue is empty
+
+ When the producer is done, it calls queue.close(io) to signal
+ that no more data is coming. After that, getOne() will return
+ error.Closed once the queue is drained.
+
+</code></pre>
+<p>A better variant than <code>io.async()</code>, they say, is <code>io.concurrent()</code>:</p>
+<pre><code>
+   io.async():
+     * The function MAY run on a separate unit of concurrency,
+       or it may run immediately on the caller (synchronously).
+     * Never fails - if no concurrency is available, it just
+       runs the function right away.
+     * More portable, works with all Io backends.
+
+   io.concurrent():
+     * GUARANTEES a separate unit of concurrency.
+     * Can fail with error.ConcurrencyUnavailable if resources
+       are exhausted or the backend doesn't support it.
+     * Use when you NEED the task to run independently of the
+       caller.
+
+</code></pre>
+<p>This is how to handle its error:</p>
+<pre><code class="language-Zig">
+var future = try io.concurrent(myFn, .{args});
+defer _ = future.cancel(io);
+const result = future.await(io);
+
+</code></pre>
+<p>Sometimes, you don't want a function to cancel at all, for it is too critical, or even a block of code, so you do:</p>
+<pre><code class="language-Zig">
+     const old = io.swapCancelProtection(.blocked);
+     defer _ = io.swapCancelProtection(old);
+
+     // In this block, NO Io function will return error.Canceled.
+     // The cancel request is held until protection is restored.
+
+ There are two states:
+   .unblocked - normal: cancellation points can fire (default)
+   .blocked   - protected: error.Canceled is never returned
+
+ There's also io.checkCancel() - a pure cancellation point
+ that does nothing except return error.Canceled if a cancel
+ request is pending. Useful in long CPU-bound loops.
+
+ And io.recancel() - re-arms a consumed cancel request so
+ the NEXT cancellation point will fire again.
+
+ Fix this program so the critical section completes even
+ when the task is canceled.
+
+</code></pre>
+<p>Things that weren't covered:</p>
+<pre><code>
+Condition  - wait for a condition to become true
+RwLock     - multiple readers OR one writer
+Semaphore  - limit concurrent access to a resource
+Futex      - low-level wait/wake on a memory address
+Batch      - submit multiple I/O operations at once
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

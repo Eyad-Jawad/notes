@@ -1,0 +1,102 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Raise Errors With The Appropriate Interface</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Raise Errors With The Appropriate Interface</h1>
+                <p>If we want to raise an error in <code>FastAPI</code>, and we have two different interfaces; api, and web ui, we can use such a function:</p>
+<h2 id="http-exception">HTTP Exception</h2>
+<pre><code class="language-Python">
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from stareltte.excpetions HTTPException as StarletteHTTPException
+# We import it as an alias because fastapi.HTTPException is also imported
+
+@app.exception_handler(StarletteHTTPException)
+def general_exception_handler(
+    request: Request, 
+    exception: StarletteHTTPException
+):
+    message = (
+        exception.detail
+        if exception.detail
+        else &quot;Something went wrong&quot;
+    )
+
+    if request.url.path.startswith(&quot;/api&quot;):
+        return JSONResponse(
+            status_code=exception.status_code,
+            content={&quot;detail&quot;: message},
+        )
+
+    return templates.TemplateResponse(  # A jinja template
+        request,
+        &quot;file.html&quot;,
+        {&quot;args&quot;: args},
+        status_code=exception.status_code,
+    )
+
+</code></pre>
+<h2 id="validation-exception">Validation Exception</h2>
+<pre><code class="language-Python">
+from fastapi import Request, status
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+
+
+@app.exception_handler(RequestValidationError)
+def validation_exception_handler(
+    request: Request, 
+    exception: RequestValidationError
+):
+    if request.url.path.startswith(&quot;/api&quot;):
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content={&quot;detail&quot;: exception.errors()},
+        )
+
+    return templates.TemplateResponse(  # A jinja template
+        request,
+        &quot;file.html&quot;,
+        {&quot;args&quot;: args},
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+    )
+
+</code></pre>
+<p>Two things here, first we return an error of <code>HTTP_422_UNPROCESSABLE_CONTENT</code>, that's becasue this is what validation exception is, another thing is that on the api interface the error message is <code>exception.errors()</code>, and that is because a validation error with <code>FastAPI</code> can be more complex than one string:</p>
+<pre><code class="language-Bash">
+curl -X 'GET' \
+    'http://127.0.0.1:8000/api/posts/adad' \
+    -H 'accept: application/json'
+
+{
+    &quot;detail&quot;:[
+        {
+            &quot;type&quot;:&quot;int_parsing&quot;,
+            &quot;loc&quot;:[&quot;path&quot;,&quot;post_id&quot;],
+            &quot;msg&quot;:&quot;Input should be a valid integer, 
+            unable to parse string as an integer&quot;,
+            &quot;input&quot;:&quot;adad&quot;
+        }
+    ]
+}
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

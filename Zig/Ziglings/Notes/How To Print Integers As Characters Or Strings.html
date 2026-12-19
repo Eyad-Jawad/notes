@@ -1,0 +1,40 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>How To Print Integers As Characters Or Strings</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>How To Print Integers As Characters Or Strings</h1>
+                <p>If you have an integer, or an array of integers, you can print them as <code>UTF-8</code> formatted strings using this:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;)
+
+pub fn main() void {
+    const a: u8 = 'a';
+    std.debug.print(&quot;char: {c}\n&quot;, .{ a });
+
+    const b = [_]u8{ 'E', 'y', 'a', 'd' };
+    std.debug.print(&quot;string: {s}\b&quot;, .{ b });
+}
+
+</code></pre>
+<p>As you can see, <code>{}</code> is normally empty when passing an argument to print.
+In this case, we write <code>{c}</code> to tell the function to print the argument as a <code>UTF-8</code> formatted character, and pass <code>{s}</code> to tell the function to print the argument as a <code>UTF-8</code> formatted string.
+You can substitute <code>{c}</code> for <code>{u}</code>, for some reason.</p>
+            </article>
+
+        </body>
+        </html>

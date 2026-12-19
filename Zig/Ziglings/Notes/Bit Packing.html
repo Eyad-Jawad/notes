@@ -1,0 +1,37 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Bit Packing</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Bit Packing</h1>
+                <p>Is a way to guarntee the layout and size of unions or struct, be careful of the endianess btw:</p>
+<pre><code class="language-Zig">
+const FLG = bitpack struct(u8) {
+    dict_id: bool,
+    reserved: u1 = 0,
+    content_checksum: bool,
+    content_size: bool,
+    block_checksum: bool,
+    block_independence: bool,
+    version: u2,
+};
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

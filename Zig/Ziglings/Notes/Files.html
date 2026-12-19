@@ -1,0 +1,64 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Files</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Files</h1>
+                <p>You can open directories and files this way:</p>
+<pre><code class="language-Zig">
+pub fn main(init: std.process.Init) !void {
+    const io = init.io;
+
+    const cwd: std.Io.Dir
+
+    cwd.createDir(io, &quot;output&quot;, .default_dir) catch |e| switch (e) {
+        error.PathAlreadyExists =&gt; {},
+        else =&gt; return e,
+    };
+
+    const file: std.Io.File = try output_dir.createFile(io, &quot;zigling.txt&quot;, .{});
+    defer file.close(io);
+
+    var file_writer = file.writer(io, &amp;.{});
+    const writer = &amp;file_writer.interface;
+
+    const byte_written = try writer.write(&quot;It's zigling time!&quot;);
+    std.debug.print(&quot;Successfully wrote {d} bytes.\n&quot;, .{byte_written});
+}
+
+</code></pre>
+<pre><code class="language-Zig">// ... try output_dir.createFile(io, &quot;zigling.txt&quot;, .{});
+//                                                   ^^^
+// we passed this anonymous struct to the function call
+//
+// this is the struct `CreateFlag` with default fields
+// {
+//     read: bool = false,
+//     truncate: bool = true,
+//     exclusive: bool = false,
+//     lock: Lock = .none,
+//     lock_nonblocking: bool = false,
+//     mode: Mode = default_mode
+// }
+
+</code></pre>
+<p>To know more:
+<code>https://ziglang.org/documentation/master/std/#std.Io.Dir</code></p>
+            </article>
+
+        </body>
+        </html>

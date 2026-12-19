@@ -1,0 +1,51 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Synchronous Database</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Synchronous Database</h1>
+                <p>To connect to a synchronous database you'd write this:</p>
+<pre><code class="language-Python">
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
+
+engine = create_engine(&quot;sqlite://./db.db&quot;)
+SessionLocal = sessionmaker(bind=engine)
+
+class Base(DeclarativeBase):
+    pass
+
+def get_db():
+    with SessionLocal() as db:
+        yield db
+
+</code></pre>
+<p>This is the most basic form of it, you can add more shenanigans like passing <code>connect_args={"arg":bool}</code> to <code>create_engine</code>, or passing some arguments to <code>sessionmaker</code> to add some features like disabling <code>autocommit</code>, or disabling <code>autoflush</code>, make <code>get_db</code> a context manager and make it commit or close, and etc.</p>
+<p>Note: <code>Base</code> class inheriting from <code>DeclarativeBase</code> is the more modern <code>2.0</code> approach as oppossed to the old <code>1.0</code> <code>Base = decalarative_base()</code> approach.</p>
+<p>But this as it is won't work, that is because you need to do one more thing; create the tables:</p>
+<pre><code class="language-Python">
+import models  # you must import them first
+
+Base.metadata.create_all(bind=engine)
+
+</code></pre>
+<p>You have a lot of choices here, you can do it in the orchastrator file, or create a function for it, and that function can be a context manager, and etc.</p>
+            </article>
+
+        </body>
+        </html>

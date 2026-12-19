@@ -1,0 +1,47 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Pydantic Config</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Pydantic Config</h1>
+                <p>We can use <code>pydantic-settings</code> for app configuration, for it is convenient:</p>
+<pre><code class="language-Python">
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=&quot;.env&quot;, # The env file from which we import stuff
+        env_file_encoding=&quot;utf-8&quot;,
+    )
+
+    secret_key: SecretStr
+    algorithm: str = &quot;HS256&quot;
+    access_token_expire_minutes = 30
+
+settings = Settings()
+
+</code></pre>
+<p>the <code>secret_key</code> censors <code>env</code> file stuff In case you print or log things by mistake. It maps to <code>SECRET_KEY</code> in the <code>.env</code> file, so does the other attributes. This is a good way to generate a secret key: </p>
+<pre><code class="language-Bash">
+python -c &quot;import secrets; print(secrets.token_hex(SIZE))&quot;
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

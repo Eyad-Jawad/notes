@@ -1,0 +1,45 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Executing Queries</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Executing Queries</h1>
+                <p>To execute a query the "orm" way, is largely the same between <a href="https://eyad-jawad.github.io/notes/Python/SQLAlchemy/Notes/Synchronous%20Database.html">Synchronous Database</a> and <a href="https://eyad-jawad.github.io/notes/Python/SQLAlchemy/Notes/Asynchronous%20Database.html">Asynchronous Database</a>:</p>
+<pre><code class="language-Python">
+from sqlalchemy import select
+
+stmt = select(Item).where(Item.title == &quot;Something&quot;)
+result = session.execute(stmt)  # await here if it's an async db
+item = result.scalars().first()
+
+</code></pre>
+<p>There are many variants to the last line, <code>scalar</code> variants return an orm object, while non <code>scalar</code> variants return a <code>Row</code>, which is a <code>tuple</code> like object.</p>
+<p>The difference between variants is clear by the name, for example <code>scalar_one()</code> expect exactly one result, <code>scalar_one_or_none()</code> excpets either one or none, and etc., in case there are, say, two results when you calld <code>scalar_one()</code>, an error will be raised.</p>
+<p>You also can chain calls in case of <code>scalar</code> methods and do something like: <code>result.scalars().one_or_none()</code>, you'd also get an orm object.</p>
+<p>The avaiable variant:</p>
+<pre><code class="language-Python">
+.all()
+.one()
+.one_or_none()
+.first()
+
+</code></pre>
+<p>and the same for <code>scalar</code>s but <code>.scalars()</code> instead of <code>.all()</code>.</p>
+            </article>
+
+        </body>
+        </html>

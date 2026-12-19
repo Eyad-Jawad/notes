@@ -1,0 +1,52 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>If Statement</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>If Statement</h1>
+                <p>Zig has the usual if statement stuff, with one more thing that it only accepts booleans, you can't do <code>if (2)</code>.</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;)
+
+pub fn main() void {
+    const a = 3;
+
+    if (a != 3) {
+        std.debug.print(&quot;It's not 3\n&quot;, .{});
+    } else if (a &lt; 3) {
+        std.debug.print(&quot;It's less than 3\n&quot;, .{});
+    } else if (a &gt; 3) {
+        std.debug.print(&quot;It's more than 3\n&quot;, .{});
+    } else if (a == 3){
+        std.debug.print(&quot;It's 3\n&quot;, .{});
+    } else {
+        std.debug.print(&quot;No Idea bro\n&quot;, .{});
+    }
+}
+
+</code></pre>
+<p>You can also have the "ternary" if statment (I'm not sure if it's called this as well in Zig):</p>
+<pre><code class="language-Zig">
+const is_ok = true;
+
+const statemnt = if (is_ok) &quot;He is ok.&quot; else &quot;He is not ok.&quot;;
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

@@ -1,0 +1,53 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>While Loop</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>While Loop</h1>
+                <p>A while loop follows the same boolean rules as mentioned <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/If%20Statement.html">here</a>.</p>
+<pre><code class="language-Zig">
+var a: i16 = 10;
+
+while (a &lt; 20) {
+    a += 1;
+}
+
+</code></pre>
+<p>And a while loop can do something interesting, it can do a continue expression which runs at the end of each loop or when <code>continue</code> is invoked:</p>
+<pre><code class="language-Zig">
+var a: i16 = 10
+
+while (a &lt; 20) : (a += 2) {
+    if (a == 18) continue;
+    std.debug.print(&quot;a = {}\n&quot;, .{ a });
+}
+
+</code></pre>
+<p>There's also a <code>break</code> statement:</p>
+<pre><code class="language-Zig">
+var a:m i16 = 10
+
+while (a &lt; 20) : (a + 3) {
+    if (a == 9) break;
+    std.debug.print(&quot;a = {}\n&quot;, .{ a });
+}
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

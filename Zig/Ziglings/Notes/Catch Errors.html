@@ -1,0 +1,77 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Catch Errors</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Catch Errors</h1>
+                <p>You can catch an error and set a default value using the keyword <code>catch default_value</code>:</p>
+<pre><code class="language-Zig">
+var result: bool = a_function_that_can_fail(10) catch false;
+
+</code></pre>
+<p>You can also catch specific errors:</p>
+<pre><code class="language-Zig">
+var result: u8 = func(12) catch |err| {
+    if (err == MyErrors.ErrOne) {
+        return 1;
+    } 
+    if (err == MyErrors.ErrTwo) {
+        return 2;
+    }
+
+    return 3;
+};
+
+</code></pre>
+<p>Or better yet set a handlers for each one:</p>
+<pre><code class="language-Zig">
+var result = interface(12);
+
+fn interface(val: u8) u8 {
+    return catch_err_one(val) catch |err| {
+        if (err == MyErrors.ErrTwo) {
+            return 2;
+        }
+    };
+}
+
+fn catch_err_one(val: u8) {
+    return func(val) catch |err| {
+        if (err == MyErrors.ErrOne) {
+            return 1;
+        }
+
+        return err;
+    };
+}
+
+</code></pre>
+<p>Sometimes you don't want to write anything special to an error, just return 0:</p>
+<pre><code class="language-Zig">
+var res = func(2) catch |err| return err;
+
+</code></pre>
+<p>There's a shorter expression which does exactly the above:</p>
+<pre><code class="language-Zig">
+var res = try func(2);
+
+</code></pre>
+<p>If you don't catch some errors, an error will be raised and won't be handled, just because something can be an <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Error%20Unions.html">error union</a> does not mean it will be handled by itself, if a function return the failing side of the return type, and error will be raised.</p>
+            </article>
+
+        </body>
+        </html>

@@ -1,0 +1,65 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Sentinels</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Sentinels</h1>
+                <p>Sentinels are values that terminate arras, pointers, or slices, the compiler takes care of it, but it must be of the same type of data that it terminates.</p>
+<pre><code class="language-Zig">
+     const a: [4:0]u32       =  [4:0]u32{1, 2, 3, 4};
+     const b: [:0]const u32  = &amp;[4:0]u32{1, 2, 3, 4};
+     const c: [*:0]const u32 = &amp;[4:0]u32{1, 2, 3, 4};
+
+ Array 'a' stores 5 u32 values, the last of which is 0.
+ However the compiler takes care of this housekeeping detail
+ for you. You can treat 'a' as a normal array with just 4
+ items.
+
+ Slice 'b' is only allowed to point to zero-terminated arrays
+ but otherwise works just like a normal slice.
+
+ Pointer 'c' is exactly like the many-item pointers we learned
+ about in exercise 054, but it is guaranteed to end in 0.
+ Because of this guarantee, we can safely find the end of this
+ many-item pointer without knowing its length. (We CAN'T do
+ that with regular many-item pointers!).
+
+</code></pre>
+<p>A many pointer will stop at the first sentinel, unlike an array with a sentinel that'll print it anyways</p>
+<p>There's a function which you can use to find sentinels <code>sentinel(@TypeOf(VALUE))</code></p>
+<p><code>0</code> or <code>null</code> is a common sentinel, which strings are, <code>*const [size:0]u8</code></p>
+<pre><code class="language-Zig">
+const a: [5]u8 = &quot;array&quot;.*;
+const b: *const [16]u8 = &quot;pointer to array&quot;;
+const c: []const u8 = &quot;slice&quot;;
+const d: [:0]const u8 = &quot;slice with sentinel&quot;;
+const e: [*:0]const u8 = &quot;many-item pointer with sentinel&quot;;
+const f: [*]const u8 = &quot;many-item pointer&quot;;
+
+// All but 'f' may be printed. (A many-item pointer without a sentinel is not safe to print because we don't know where it ends!
+
+</code></pre>
+<p>You could also coerce types using <code>@ptrCast</code>:</p>
+<pre><code class="language-Zig">
+const data: [*]const u8 = &quot;Weird Data!&quot;;
+const printable: [*:0]const u8 = @ptrCast(data);
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

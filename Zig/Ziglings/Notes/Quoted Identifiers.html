@@ -1,0 +1,31 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Quoted Identifiers</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Quoted Identifiers</h1>
+                <p>You can do this:</p>
+<pre><code class="language-Zig">
+const @&quot;weird variable&quot; = 1;
+
+const @&quot;1_variable&quot; = @&quot;weird variable&quot; + 1;
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

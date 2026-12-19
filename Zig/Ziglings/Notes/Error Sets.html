@@ -1,0 +1,43 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Error Sets</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Error Sets</h1>
+                <p>You can define and error set in Zig and use it as an enum to "catch" errors using the keyword <code>error</code>:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;);
+
+const MyErrors = error{
+    ErrOne,
+    ErrTwo,
+};
+
+fn what_error(val: u8) MyErrors {
+    if (val == 0) return MyErrors.ErrOne;
+    return MyErrors.ErrTwo;
+}
+
+pub fn main() void {
+    std.debug.print(&quot;{}&quot;, .{ what_error(10) });
+}
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

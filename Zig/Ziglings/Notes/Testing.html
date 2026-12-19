@@ -1,0 +1,42 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Testing</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Testing</h1>
+                <p>Testing is built into the language, and, usually put the tests of the file inside the file itself in <code>Zig</code>.</p>
+<p>This is the <code>expect</code>:</p>
+<pre><code class="language-Zig">
+test &quot;description&quot; {
+    try testing.expect(foo(param1, param2) == expected);
+    try testing.expectEqual(foo(param1, param2), expected);
+
+    try testing.expect(canRaise(param1, param2) catch unreachable, expected);
+
+    try testing.expectError(canRaise(param1, param2), error.error);
+};
+
+</code></pre>
+<p>You can run the tests doing:</p>
+<pre><code class="language-Bash">
+zig test xyz.zig 
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

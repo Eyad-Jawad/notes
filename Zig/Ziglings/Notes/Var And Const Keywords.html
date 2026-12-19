@@ -1,0 +1,47 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Var And Const Keywords</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Var And Const Keywords</h1>
+                <p>To declare a variable in Zig, you have two choices, either a <code>const</code> or a <code>var</code>, and they are pretty clear:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;)
+
+pub fn main() void {
+    const a: u8 = 10;
+    var b: i8 = a - 12;
+
+    b = b - 10;
+
+    std.debug.print(&quot;{} {}\n&quot;, .{ a, b });
+}
+
+</code></pre>
+<p>You'll get an error if you declare a <code>var</code> without chaning (mutating it's value), and the message would say that you should use a <code>const</code> instead.
+You will also get and error if a variable is not used.</p>
+<p>You can declare a <code>const</code>without a type, and it'd be a <code>comptime int</code>, inferred, but you can't do that to a <code>var</code>, because the compiler must know the type of the it, that is because it is actually still a <code>comptime int</code>, but it points to an area in memory, so it needs to know the type to determine the size of the memory chunk:</p>
+<pre><code class="language-Zig">
+const v1 = 5; // Ok
+var v2 = 5 // Error!
+var v3: u8 = 5 // Ok
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

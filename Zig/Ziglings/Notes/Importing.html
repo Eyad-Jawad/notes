@@ -1,0 +1,37 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Importing</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Importing</h1>
+                <p>In Zig, you'd use the keyword <code>import("foo")</code> alongside the symbol <code>@</code>:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;)
+
+</code></pre>
+<p>For you info, they must be <code>const</code> because they are used/evaluated at compile time.</p>
+<p>And imports are simply structs, so are their elements, until the lowest thing being public functions, you can assign functions to variables makig aliases:</p>
+<pre><code class="language-Zig">
+const std = @import(&quot;std&quot;);
+
+const print = std.debug.print;
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

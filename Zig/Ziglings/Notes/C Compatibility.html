@@ -1,0 +1,60 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>C Compatibility</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>C Compatibility</h1>
+                <p>You can call most of the standard library of C doing:</p>
+<pre><code class="language-Zig">
+const c = @import(&quot;std&quot;).c;
+
+c.puts(&quot;Noice&quot;);
+
+</code></pre>
+<p>You could also make the Zig compiler translate C libraries into Zig:</p>
+<pre><code class="language-Bash">
+zig translate-c -lc some_header.h
+zig run -lc hello_c.zig
+
+</code></pre>
+<p><code>l</code> means link, and <code>c</code> is the name of the library</p>
+<p>To use <code>C</code> functions/structs in <code>Zig</code> do:</p>
+<pre><code class="language-Zig">
+const Pair = extern struct { a: c_int, b: c_int };
+extern &quot;097_utils&quot; fn add_then_sub(pair: Pair, third: c_int) callconv(.c) c_int;
+
+</code></pre>
+<p><code>extern</code> means something from outisde, <code>"097_utils"</code> is the name of the library/file that will use the function, it points to <code>lib097_utils.a</code>, <code>callconv(.c)</code> tells the <code>Zig</code> compiler to use the <code>C</code> calling convention, and finally, <code>c_int</code> is a <code>C</code> integer type.</p>
+<p>To use <code>Zig</code> functions/structs in <code>C</code> do:</p>
+<pre><code class="language-Zig">
+export fn just_sub(pair: Pair) callconv(.c) c_int {...}
+
+</code></pre>
+<p><code>export</code> means we want to use this thing from the outside, and then in <code>C</code>:</p>
+<pre><code class="language-C">
+struct Pair {
+    int a;
+    int b;
+};
+extern int just_sub(struct Pair pair);
+
+</code></pre>
+<p>Then you can them normally in either side.</p>
+            </article>
+
+        </body>
+        </html>

@@ -1,0 +1,108 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>comptime</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>comptime</h1>
+                <p>You can use the keyword <code>comptime</code> with <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Var%20And%20Const%20Keywords.html">variables</a> or about any other thing to tell the compiler to do this in compile time, you can drop writing the types if it is a <code>var</code>, because the compiler would understand that this value will change throughout runtime, but it that change can be handled in compile time.</p>
+<p>You can also use the <code>comptime</code> keyword to communicate intent, as to say that this value must be known at compile time, this parameter must be known at compile, or etc.</p>
+<p>You can put <code>comptime</code> before a function paramter to enforce that the parameter must be known at compile time</p>
+<p>You could also expect errors and solve them at compile time, EX:</p>
+<pre><code class="language-Zig">
+if (x == 0) @compileError(&quot;X cannot be 0&quot;);
+
+</code></pre>
+<p><code>comptime</code> is required when passing types, for they must be known at compile time, like <code>u8</code>.</p>
+<p>Take a look at this function:</p>
+<pre><code class="language-Zig">
+fn makeSequence(comptime T: type, comptime size: usize) [size]T {
+    var sequence: [size]T = undefined;
+    var i: usize = 0;
+
+    while (i &lt; size) : (i += 1) {
+        sequence[i] = @as(T, @intCast(i)) + 1;
+    }
+
+    return sequence;
+}
+
+</code></pre>
+<p>This function takes a <code>comptime</code> size, as <code>templates</code> in C++ (and generics in Rust, I'd imagine)</p>
+<p>You could also pass a parameter to a function that accepts <code>anytype</code> and it'll accept, as the name suggests, <code>anytype</code> of variable.</p>
+<p>Then we can use builtins such as <code>@TypeOf()</code>, <code>@typeInfo()</code>, <code>@typeName()</code>, <code>@hasDecl()</code>, and <code>@hasField()</code> to determine more about the type that has been passed in. All of this logic will be performed entirely at compile time.</p>
+<p>This is how to use <code>@hasDecl</code>;</p>
+<pre><code class="language-Zig">
+const has_increment = @hasDecl(Foo, &quot;increment&quot;);
+
+</code></pre>
+<p>So you must first get the type of the <code>anytype</code> using <code>@TypeOf</code>, then pass it to <code>@hasDecl</code>.</p>
+<p>Normal <code>for</code> loop can't be used with <code>comptime</code> stuff, but you can use <code>inline for</code>:</p>
+<pre><code class="language-Zig">
+inline for (.{ u8, u16, u32, u64 }) |T| {
+    print(&quot;{} &quot;, .{@typeInfo(T).int.bits});
+}
+
+</code></pre>
+<p>Check these lines out:</p>
+<pre><code class="language-Zig">
+const field_names = @typeInfo(Narcissus).@&quot;struct&quot;.field_names;
+const field_types = @typeInfo(Narcissus).@&quot;struct&quot;.field_types;
+
+inline for (field_types, field_names) |field_type, field_name| {
+    if (field_type != void) {
+        print(&quot; {s}&quot;, .{field_name});
+    }
+}
+
+</code></pre>
+<p>There's also <code>inline while</code>:</p>
+<pre><code class="language-Zig">
+const foo = [3]*const [5]u8{ &quot;~{s}~&quot;, &quot;&lt;{s}&gt;&quot;, &quot;d{s}b&quot; };
+comptime var i = 0;
+
+inline while ( i &lt; foo.len ) : (i += 1) {
+    print(foo[i] ++ &quot;\n&quot;, .{foo[i]});
+}
+
+</code></pre>
+<pre><code class="language-Zig">
+As a matter of fact, you can put 'comptime' in front of any expression to force it to be run at compile time.
+
+Execute a function:
+comptime llama();
+
+Get a value:
+bar = comptime baz();
+
+Execute a whole block:
+comptime {
+    bar = baz + biff();
+    llama(bar);
+}
+
+Get a value from a block:
+var llama = comptime bar: {
+    const baz = biff() + bonk();
+    break :bar baz;
+}    
+
+</code></pre>
+<p>You can use that to do <code>comptime assert</code> to catch mistakes at compile time, as well, but this would require that the checked things are known at compile time, and are <code>comptime</code>.</p>
+            </article>
+
+        </body>
+        </html>

@@ -1,0 +1,54 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>DateTime</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>DateTime</h1>
+                <h2 id="timezone-aware">Timezone Aware</h2>
+<p>To make a timezone aware column in <code>SQLAlchemy</code> you'd do:</p>
+<pre><code class="language-Python">
+from datetime import datetime
+
+from sqlalchemy import DateTime
+
+class Table(Base):
+    .
+    .
+    .
+
+    some_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True)
+    )
+
+</code></pre>
+<h2 id="datetime-default">Datetime Default</h2>
+<p>To set a default datetime that simulates <code>SQLite</code>'s <code>CURRENT_TIMESTAMP</code> you can use a <code>lambda</code> function:</p>
+<pre><code class="language-Python">
+from datetime import datetime, UTC
+
+# The column from above
+some_date: Mapped[datetime] = mapped_column(
+    DateTime(timezone=True),
+    default=lambda: datetime.now(UTC),
+)
+
+</code></pre>
+<p><code>UTC</code> Makes it timezone aware.</p>
+            </article>
+
+        </body>
+        </html>

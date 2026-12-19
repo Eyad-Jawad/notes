@@ -1,0 +1,104 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Unions</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Unions</h1>
+                <p>They have a syntax similar to <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Structs.html">Structs</a>, but they can store one value only at a time:</p>
+<pre><code class="language-Zig">
+const Foo = union {
+    small: u8,
+    medium: u32,
+    large: u64,
+};
+
+var f = Foo{ .small = 5 };
+f.small += 5;                  // OKAY
+f.medium = 5432;               // ERROR!
+f = Foo{ .medium = 5432 };     // OKAY
+
+</code></pre>
+<p>They also allow you to pass perhaps different types to a function:</p>
+<pre><code class="language-Zig">
+fn fooBar(f: Foo) void { ... }
+
+</code></pre>
+<p>To keep track of them you can use a tagged <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Enums.html">enum</a>:</p>
+<pre><code class="language-Zig">
+const FooTag = enum{ small, medium, large };
+const Foo = union(FooTag) {
+    small: u8,
+    medium: u32,
+    large: u64,
+};
+
+</code></pre>
+<p>Or better yet, you can just pass an inferred <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Enums.html">enum</a> to the <code>union</code>:</p>
+<pre><code class="language-Zig">
+const Foo = union(enum) {
+    small: u8,
+    medium: u32,
+    large: u64,
+};
+
+</code></pre>
+<p>Then we can use <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/switch.html">switch</a> directly on them:</p>
+<pre><code class="language-Zig">
+var instance = Foo{ .medium = 2 };
+
+switch (instance) {
+    .small =&gt; |my_small| func_a(my_small),
+    .medium =&gt; |my_medium| func_a(my_medium),
+    .large =&gt; |my_large| func_a(my_large),
+}
+
+</code></pre>
+<p>And since they are like <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/Structs.html">Structs</a>, you can add methods to them as well.</p>
+<p>You could also use <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/comptime.html">comptime</a> stuff to do:</p>
+<pre><code class="language-Zig">
+We can replace this redundant code:
+
+  switch (thing) {
+      .a =&gt; |a| special(a),
+      .b =&gt; |b| normal(b),
+      .c =&gt; |c| normal(c),
+      .d =&gt; |d| normal(d),
+      .e =&gt; |e| normal(e),
+      ...
+  }
+
+With:
+
+  switch (thing) {
+      .a =&gt; |a| special(a),
+      inline else =&gt; |t| normal(t),
+  }
+
+</code></pre>
+<p>You also can have code like this:</p>
+<pre><code class="language-Zig">
+pub fn print(self: Insect) void {
+    switch (self) {
+        inline else =&gt; |case| return case.print(),
+    }
+}
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

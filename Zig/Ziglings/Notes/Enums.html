@@ -1,0 +1,61 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Enums</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Enums</h1>
+                <p>An enum is a named integer value, we use it to clear things up, as well as avoid using the <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/unreachable.html">unreachable</a> in Zig's <a href="https://eyad-jawad.github.io/notes/Zig/Ziglings/Notes/switch.html">switch</a>:</p>
+<pre><code class="language-Zig">
+const Days = enum {sunday, monday, friday};
+
+const day: Days = Days.sudnay;
+
+switch (day) {
+    Days.sunday =&gt; {...},
+    Days.monday =&gt; {...},
+    Days.friday =&gt; {...},
+}
+
+</code></pre>
+<p>No <code>else</code> is needed in this situation, that is because there can't be any other situation.</p>
+<p>And of course you can number them yourself:</p>
+<pre><code class="language-Zig">
+const IdkWhat = enum {
+    something = 1,
+    somethingElse = 3,
+    otherThing = 5,
+};
+
+</code></pre>
+<p>You can determine the types of the <code>enum</code> as well:</p>
+<pre><code class="language-Zig">
+const Color = enum (u32) {
+    red = 0xff0000,
+    green = 0x00ff00,
+    blue = 0x0000ff,
+};
+
+</code></pre>
+<p>There's also that neat <code>@intFromEnum</code> that extracts the integer from an enum:</p>
+<pre><code class="language-Zig">
+const red = @intFromEnum(Color.red);
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

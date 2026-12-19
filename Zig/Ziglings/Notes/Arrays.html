@@ -1,0 +1,102 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Arrays</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Arrays</h1>
+                <h1 id="declaration">Declaration</h1>
+<p>You can declare arrays in Zig like this:</p>
+<pre><code class="language-Zig">
+const arr: [3]u8 = [3]u8{ 3, 12, 122 };
+
+</code></pre>
+<p>Or you can let the compiler figure out the type of the left variable from the right one:</p>
+<pre><code class="language-Zig">
+const arr = [3]u8{ 3, 12, 122 };
+
+</code></pre>
+<p>Or even, you can let the compiler figure out the length as well by using <code>[_]</code>:</p>
+<pre><code class="language-Zig">
+const arr = [_]u8{ 3, 12, 122 };
+
+</code></pre>
+<p>By the way, <code>arr</code> can be a <code>var</code>, and you can change its values as well:</p>
+<pre><code class="language-Zig">
+var arr = [_]u8{ 1, 2, 3};
+arr[2] = 4;
+
+</code></pre>
+<p>It also can be any other type other than <code>u8</code>; <code>u16</code>, <code>i32</code>, etc.</p>
+<h1 id="length">Length</h1>
+<p>To get the length of a variable you can call:</p>
+<pre><code class="language-Zig">
+const lenght = arr.len;
+
+</code></pre>
+<h1 id="concatenation">Concatenation</h1>
+<p>You can concatinate arrays using <code>++</code>:</p>
+<pre><code class="language-Zig">
+const a = [_]u8{ 1, 2 };
+const b = [_]u8{ 3, 4 };
+
+const c = a ++ b + [_]u8{ 5 }; // { 1, 2, 3, 4, 5}
+
+</code></pre>
+<p>You can also concatenate strings, but they would turn into arrays so put that in mind.</p>
+<pre><code class="language-Zig">
+const first_name = &quot;Eyad&quot;;
+const second_name = &quot;Jawad&quot;;
+
+const full_name = first_name ++ .{ ' ' } ++ second_name;
+
+</code></pre>
+<h1 id="empty-array">Empty Array</h1>
+<p>You can declare an empty array and later populate it with values using the <code>undefined</code> keyword:</p>
+<pre><code class="language-Zig">
+var a: [5]i16 = undefined;
+
+</code></pre>
+<h2 id="slices">Slices</h2>
+<p>You can also slice arrays, like this:</p>
+<pre><code class="language-Zig">
+var digits = [10]u8{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+
+const foo = digits[0..1];  // 0
+const bar = digits[3..9];  // 3 4 5 6 7 8
+const baz = digits[5..9];  // 5 6 7 8
+const all = digits[0..];   // 0 1 2 3 4 5 6 7 8 9
+
+</code></pre>
+<p>Know that slices are of type <code>[]u8</code>, and they are passed like this to function:</p>
+<pre><code class="language-Zig">
+fn func(slice: []u8) void {
+    // do work...
+}
+
+func(slice);
+
+</code></pre>
+<h2 id="populate">Populate</h2>
+<p>You can populate an array however you want, but there's a built-in that assigns a default value:</p>
+<pre><code class="language-Zig">
+const arr: [20]u8 = @splat(0);
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>

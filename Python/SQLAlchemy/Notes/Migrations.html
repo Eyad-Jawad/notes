@@ -1,0 +1,54 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Migrations</title>
+        </head>
+
+        <body style="
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #fff;
+        ">
+
+            <article>
+                <h1>Migrations</h1>
+                <p>To do a migration in <code>SQLAlchemy</code> we'd use <code>Alembic</code>:</p>
+<pre><code class="language-Bash">
+uv add alembic
+uv run alembic init -t async migrations-dir-name
+
+</code></pre>
+<p>In here, <code>-t</code> stands for template, combiened with <code>async</code> it means use the async template. 
+<code>migrations-dir-name</code> is the directory name where the migrations will live, it's usually called <code>alembic</code>.</p>
+<p>You also need to remove <code>engine.base.create_all</code>, or <code>Base.metadata.create_all</code>.</p>
+<p>After this you need to do two things, there willl be a variable called <code>sqlalchemy.url</code> in one of the files <code>alembic</code> created, an <code>.ini</code> one, remove it's value to be:</p>
+<pre><code class="language-ini">
+# Old
+sqlalchemy.url = driver://user:pass@localhost/dbname 
+
+# New
+sqlalchemy.url = 
+
+</code></pre>
+<p>Then configure <code>alembic/env.py</code> to get the database url from <code>.env</code> or anything, by writing this:</p>
+<pre><code class="language-Python">
+config.set_main_option(&quot;sqlalchemy.url&quot;, YOUR_DB_URL)
+
+</code></pre>
+<p>Know that you must import <code>Base</code>, and models to the file. </p>
+<p>Change <code>target_metadata</code> to equal <code>Base.metadata</code>.</p>
+<p>Then you can do what is equivalent to commits:</p>
+<pre><code class="language-Bash">
+uv run alembic revision --autogenerate -m &quot;Some db changes message&quot;
+
+</code></pre>
+            </article>
+
+        </body>
+        </html>
