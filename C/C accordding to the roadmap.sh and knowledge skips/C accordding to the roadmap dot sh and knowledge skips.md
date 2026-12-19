@@ -3,8 +3,8 @@
 3. [[Switch Case Note]]
 4. [[Variadic Functions]]
 5. [[Assigning Structs]]
-6. [[Enums]]
-7. [[Unions]]
+6. [[C accordding to the roadmap.sh and knowledge skips/Notes/Enums|Enums]]
+7. [[C accordding to the roadmap.sh and knowledge skips/Notes/Unions]]
 8. [[calloc]]
 9. [[realloc]]
 

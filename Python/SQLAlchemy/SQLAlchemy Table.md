@@ -1,3 +1,12 @@
 1. A short course by a youtuber: [[SQLAlchemy]]
 2. [[Testing SQLAlchemy Objects]]
 3. [[Relationships]]
+4. [[How To Make A Database]]
+5. [[ForeignKey|ForeignKey: How To Ensure An Owner Row Exists]]
+6. [[index=True|Index: How To Make Queries Faster]]
+7. [[DateTime]]
+8. [[String Length Constraint]]
+9. [[Executing Queries]]
+10. [[Migrations]]
+
+write about [[Asynchronous Database]], and add [[Synchronous Database]]

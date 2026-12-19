@@ -1,4 +1,4 @@
-This function is used to change the allocated size of a previously allocated memory in C, you can use it to request more memory, or less memory, it copies the data of the pointer you pass into the new address:
+This function is used to change the allocated size of a previously allocated memory in C, you can ouse it to request more memory, or less memory, it copies the data of the pointer you pass into the new address:
 
 ```C
 

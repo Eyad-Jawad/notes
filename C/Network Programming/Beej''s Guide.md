@@ -490,4 +490,4 @@ int sendall(int s, char *buf, int *len) {
 
 if you want to send variable length data like `int`s or `float`s use data encapsulation, which there are libraries for that
 
-you can use `htons()` or `ntohs()` for `int`, but not for `float`
+you can use `htons()` or `ntohs()` for `int`, but not for `float`e

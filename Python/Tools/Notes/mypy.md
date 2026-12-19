@@ -20,6 +20,10 @@ if TYPE_CHECKING:
 
 ```
 
+Or you can perhaps reference something before it's declared, which is called forward referencing, in python < 3.14 it wouldn't work, so you should import this:
+
+`from __future__ import annotations`
+
 ### pyproject.toml Configuration
 
 You can configure it to target a specific version:

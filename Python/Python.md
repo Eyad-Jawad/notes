@@ -1,7 +1,7 @@
 # Notes on Python
 
 1. [[General Python Notes]]
-2. [[Testing]]
+2. [[Programming/Python/Testing/Testing]]
 3. [[Tools]]
 
 # Frameworks / Libraries

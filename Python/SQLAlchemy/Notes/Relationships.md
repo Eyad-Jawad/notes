@@ -34,10 +34,12 @@ class Table2(Base):
 
 ```
 
-If you have a type checker on it'll show an error at `Mapped[]`, this [[mypy#Some Errors]] should solve it.
+If you have a type checker on it'll show an error at `Mapped[]`, this [[mypy#Some Errors]] should solve it, it'll also solve when sometimes, two models can be in the same file, and they can share a relationship, so one would reference to the other before it's declared.
+
 If the relationship above has an owner, you can do something like:
 
-```
+```Python
+
 table2: Mapped[Table2] = relationship(
     back_populates="table2",
     cascade="all, delete",
@@ -60,3 +62,5 @@ stmt = (
 )
 
 ```
+
+You can notice the [[ForeignKey]], which ensures the owner row exists.

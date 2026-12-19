@@ -22,8 +22,8 @@ Be careful with the quotes, there another case where two routes share the same f
 
 ```Python
 
-@app.get("/route1)
-@app.get("/route2)  # <-- Takes precedence
+@app.get("/route1")
+@app.get("/route2")  # <-- Takes precedence
 def func():
 	return 1
 
@@ -34,11 +34,29 @@ To just avoid cases such as these and make things clear, do pass a `name` to the
 ```Python
 
 @app.get("/route1", name="func")  # <-- Now this takes precedence
-@app.get("/route2", name="func1)
+@app.get("/route2", name="func1")
 def func():
 	return 1
 
 ```
+
+You can also give an input if it is a path to a function with a typed parameter:
+
+```Python
+
+@app.get("/route/{k}")
+def func(k: int):
+	return 1
+
+```
+
+```HTML
+
+<a href="{{ url_for('func', k=1) }}"> something </a>
+
+```
+
+you can pass an argument to `k` as well.
 
 ## For Directories
 

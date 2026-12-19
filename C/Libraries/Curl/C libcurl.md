@@ -1,6 +1,6 @@
 1. [[How To Initialize The Curl]]
 2. [[How to write into memory]]
 3. [[Headers|User-Agent]]
-4. [[Errors]]
+4. [[Programming/C/Libraries/Curl/Notes/Errors]]
 5. [[Execution]]
 6. [[HTTP Response Code]]
