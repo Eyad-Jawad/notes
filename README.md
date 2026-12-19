@@ -16,6 +16,7 @@ The hubs of notes:
 1. [Python](https://eyad-jawad.github.io/notes/Python/Python)  
 2. [C](https://eyad-jawad.github.io/notes/C/C)  
 3. [Web Development](https://eyad-jawad.github.io/notes/Web%20Development/Web%20Development)  
+4. [Zig](https://eyad-jawad.github.io/notes/Zig/Zig)
 
 Other scattered notes:  
 
